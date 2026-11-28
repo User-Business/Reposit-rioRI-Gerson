@@ -2,11 +2,11 @@
   "name": "ri6-calculadora-cli",
   "version": "1.0.0",
   "description": "Calculadora de linha de comando (CLI) em TypeScript usando herança, encapsulamento e polimorfismo",
-  "main": "dist/index.js",
+  "main": "out/main.js",
   "scripts": {
     "build": "tsc",
-    "start": "node dist/index.js",
-    "test": "tsc && node dist/teste.js"
+    "start": "tsc && node out/main.js",
+    "test": "tsc && node out/teste.js"
   },
   "license": "MIT",
   "devDependencies": {

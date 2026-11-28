@@ -46,12 +46,7 @@ const radiciacao_1 = __importDefault(require("./radiciacao"));
 const soma_1 = __importDefault(require("./soma"));
 const subtracao_1 = __importDefault(require("./subtracao"));
 let mensagens = new mensagens_1.default();
-let leitor = readline.createInterface({
-    input: process.stdin,
-    output: process.stdout
-});
-let encerrado = false;
-// Converte o texto digitado em número (aceita vírgula como separador decimal)
+// Converte o texto digitado em número (aceita "1.5" e também "1,5")
 let converterNumero = (texto) => {
     let numero = Number(texto.replace(',', '.'));
     if (texto.trim() === '' || Number.isNaN(numero)) {
@@ -59,90 +54,79 @@ let converterNumero = (texto) => {
     }
     return numero;
 };
-// Executa uma operação de dois números.
-// POLIMORFISMO: "calculo" é do tipo Calculo, mas pode ser uma Soma, Subtracao,
-// Multiplicacao, Divisao, Potenciacao ou Radiciacao. O método calcular()
-// chamado é o da classe específica do objeto.
-let executarCalculo = (calculo, numeros) => {
+// Operações básicas: sempre com dois números
+let lerDoisNumeros = (numeros) => {
     if (numeros.length !== 2) {
-        throw new Error("Esta operação precisa de exatamente dois números.");
+        throw new Error(`Esta operação precisa de exatamente dois números.`);
     }
-    let numero1 = converterNumero(numeros[0]);
-    let numero2 = converterNumero(numeros[1]);
-    mensagens.resultado(calculo.calcular(numero1, numero2));
-};
-let executarBhaskara = (numeros) => {
-    if (numeros.length !== 3) {
-        throw new Error("Bhaskara precisa de três números: a, b e c.");
-    }
-    let a = converterNumero(numeros[0]);
-    let b = converterNumero(numeros[1]);
-    let c = converterNumero(numeros[2]);
-    let bhaskara = new bhaskara_1.default();
-    let raizes = bhaskara.calcular(a, b, c);
-    mensagens.resultadoBhaskara(bhaskara.delta, raizes);
+    return [converterNumero(numeros[0]), converterNumero(numeros[1])];
 };
 let iniciar = () => {
+    let leitor = readline.createInterface({
+        input: process.stdin,
+        output: process.stdout
+    });
     leitor.question(`Quais são seus números e a operação desejada?\n`, (valor) => {
         let instrucoes = valor.trim().split(/\s+/);
-        // A operação é sempre a última palavra; o que vem antes são os números
+        // A operação é sempre a última palavra; o que vem antes são os números.
+        // Assim funciona tanto para "1 2 Somar" quanto para "1 -3 2 Bhaskara" e "Sair".
         let operacao = instrucoes[instrucoes.length - 1];
         let numeros = instrucoes.slice(0, -1);
         console.log(`Estas foram suas instruções: ${instrucoes.join(' ')}\n`);
+        // POLIMORFISMO: "calculo" é do tipo Calculo, mas recebe objetos de
+        // classes diferentes. Cada uma executa o seu próprio calcular().
         let calculo;
         try {
-            switch (operacao.toLowerCase()) {
-                case 'somar':
+            switch (operacao) {
+                case 'Somar':
                     calculo = new soma_1.default();
-                    executarCalculo(calculo, numeros);
                     break;
-                case 'subtrair':
+                case 'Subtrair':
                     calculo = new subtracao_1.default();
-                    executarCalculo(calculo, numeros);
                     break;
-                case 'multiplicar':
+                case 'Multiplicar':
                     calculo = new multiplicacao_1.default();
-                    executarCalculo(calculo, numeros);
                     break;
-                case 'dividir':
+                case 'Dividir':
                     calculo = new divisao_1.default();
-                    executarCalculo(calculo, numeros);
                     break;
-                case 'potenciar':
+                case 'Potenciar':
                     calculo = new potenciacao_1.default();
-                    executarCalculo(calculo, numeros);
                     break;
-                case 'radiciar':
+                case 'Radiciar':
                     calculo = new radiciacao_1.default();
-                    executarCalculo(calculo, numeros);
                     break;
-                case 'bhaskara':
-                    executarBhaskara(numeros);
+                case 'Bhaskara':
+                    // Parte 2: neste caso o usuário informa três números (a, b e c)
+                    if (numeros.length !== 3) {
+                        throw new Error(`Bhaskara precisa de três números: a, b e c.`);
+                    }
+                    let bhaskara = new bhaskara_1.default();
+                    let raizes = bhaskara.calcular(converterNumero(numeros[0]), converterNumero(numeros[1]), converterNumero(numeros[2]));
+                    mensagens.resultadoBhaskara(bhaskara.delta, raizes);
                     break;
-                case 'ajuda':
-                    mensagens.ajuda();
-                    break;
-                case 'sair':
-                    encerrado = true;
+                case 'Sair':
                     mensagens.despedida();
-                    leitor.close();
-                    return;
+                    break;
                 default:
-                    mensagens.erro(`Operação "${operacao}" não reconhecida. Digite Ajuda para ver as opções.`);
+                    console.log(`Operação não entendida :(\n`);
+            }
+            if (calculo) {
+                let [numero1, numero2] = lerDoisNumeros(numeros);
+                mensagens.resultado(calculo.calcular(numero1, numero2));
             }
         }
         catch (e) {
             mensagens.erro(e.message);
         }
-        iniciar();
+        leitor.close();
+        if (operacao != 'Sair') {
+            mensagens.comoUsar();
+            iniciar();
+        }
     });
 };
-// Se a entrada terminar sem o comando Sair (ex: Ctrl+C / Ctrl+D), encerra com educação
-leitor.on('close', () => {
-    if (!encerrado) {
-        console.log("");
-        mensagens.despedida();
-    }
-});
 mensagens.boasVindas();
+mensagens.listarOpcoes();
+mensagens.comoUsar();
 iniciar();

@@ -1,41 +1,31 @@
-// Centraliza os textos exibidos pela calculadora
 export default class Mensagens {
-    private readonly separador: string = "================================================"
 
-    public boasVindas(): void {
-        console.log(this.separador)
-        console.log("        CALCULADORA ESPECIAL (CLI)")
-        console.log(this.separador)
-        this.ajuda()
+    public listarOpcoes = () => {
+        console.log(`Aqui você pode:`)
+        console.log(`Somar, Subtrair, Multiplicar, Dividir, Potenciar ou Radiciar dois números`)
+        console.log(`ou calcular as raízes de uma função do segundo grau com Bhaskara\n`)
     }
 
-    public ajuda(): void {
-        console.log("Digite os números e a operação desejada, separados por espaço.\n")
-        console.log("Operações com dois números:")
-        console.log("  <numero1> <numero2> Somar        -> ex: 2 3 Somar")
-        console.log("  <numero1> <numero2> Subtrair     -> ex: 10 4 Subtrair")
-        console.log("  <numero1> <numero2> Multiplicar  -> ex: 6 7 Multiplicar")
-        console.log("  <numero1> <numero2> Dividir      -> ex: 15 3 Dividir")
-        console.log("  <base> <expoente> Potenciar      -> ex: 2 10 Potenciar")
-        console.log("  <radicando> <indice> Radiciar    -> ex: 27 3 Radiciar")
-        console.log("")
-        console.log("Raízes de uma função do segundo grau (ax² + bx + c):")
-        console.log("  <a> <b> <c> Bhaskara             -> ex: 1 -3 2 Bhaskara")
-        console.log("")
-        console.log("Outros comandos:")
-        console.log("  Ajuda  -> mostra esta mensagem")
-        console.log("  Sair   -> encerra a calculadora")
-        console.log(this.separador + "\n")
+    public comoUsar = () => {
+        console.log(`Para usar digite os números e a opção de cálculo separados por espaço como: "1.5 2.5 Somar"`)
+        console.log(`O resultado será a soma dos números: 4`)
+        console.log(`Potenciar: "2 10 Potenciar" (base e expoente) | Radiciar: "27 3 Radiciar" (radicando e índice)`)
+        console.log(`Bhaskara: informe a, b e c de ax² + bx + c, como: "1 -3 2 Bhaskara"`)
+        console.log(`Para encerrar digite "Sair"\n`)
     }
 
-    public resultado(valor: number): void {
+    public boasVindas = () => {
+        console.log('\nBem-vindo a calculadora polimórfica\n')
+    }
+
+    public resultado = (valor: number) => {
         console.log(`O resultado da operação é: ${this.formatar(valor)}\n`)
     }
 
-    public resultadoBhaskara(delta: number, raizes: number[]): void {
+    public resultadoBhaskara = (delta: number, raizes: number[]) => {
         console.log(`Delta: ${this.formatar(delta)}`)
         if (raizes.length === 0) {
-            console.log("Delta negativo: a função não possui raízes reais.\n")
+            console.log(`Delta negativo: a função não possui raízes reais.\n`)
         } else if (raizes.length === 1) {
             console.log(`Delta igual a zero: a função possui uma raiz real -> x = ${this.formatar(raizes[0])}\n`)
         } else {
@@ -43,16 +33,18 @@ export default class Mensagens {
         }
     }
 
-    public erro(mensagem: string): void {
+    public erro = (mensagem: string) => {
         console.log(`Erro: ${mensagem}\n`)
     }
 
-    public despedida(): void {
-        console.log("Calculadora encerrada. Até logo!")
+    public despedida = () => {
+        console.log(`Até uma próxima, falou...`)
     }
 
+    // Encapsulamento: método usado só dentro da classe.
     // Evita resultados como 0.30000000000000004
     private formatar(valor: number): string {
         return String(Number(valor.toFixed(10)))
     }
+
 }
