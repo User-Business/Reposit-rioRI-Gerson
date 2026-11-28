@@ -1,0 +1,16 @@
+{
+  "name": "ri7-calculadora-interfaces",
+  "version": "1.0.0",
+  "description": "Calculadora CLI em TypeScript usando interfaces para separar comportamentos (polimorfismo)",
+  "main": "out/main.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "tsc && node out/main.js",
+    "test": "tsc && node out/teste.js"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^5.9.3"
+  }
+}
