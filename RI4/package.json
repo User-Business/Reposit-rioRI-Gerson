@@ -1,0 +1,13 @@
+{
+  "name": "ri4-cadastro-clientes",
+  "version": "1.0.0",
+  "description": "Módulo ES6 para criar objetos dos tipos Empresa, Cliente, Telefone e Endereco",
+  "type": "module",
+  "main": "cadastro.js",
+  "exports": "./cadastro.js",
+  "scripts": {
+    "start": "node teste.js",
+    "test": "node teste.js"
+  },
+  "license": "MIT"
+}
